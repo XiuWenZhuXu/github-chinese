@@ -11,7 +11,7 @@ body:
       value: |
         感谢您帮忙找出未翻译的界面文字。
 
-        提交前请先搜索[已有议题](https://github.com/maboloshi/github-chinese/issues?q=is%3Aissue)，避免重复提交。
+        提交前请先搜索[已有议题](../../issues?q=is%3Aissue)，避免重复提交。
   - type: textarea
     id: page-url
     attributes:
@@ -51,8 +51,8 @@ body:
       label: 使用方式
       description: 请选择你使用本插件的方式。
       options:
-        - 用户脚本（篡改猴 Tampermonkey 等）
-        - 浏览器扩展
+        - Firefox 扩展（AMO 安装）
+        - 用户脚本（Via / Tampermonkey 等）
         - 其他
     validations:
       required: true
@@ -60,7 +60,11 @@ body:
     id: plugin-version
     attributes:
       label: 插件版本
-      description: 请填入插件版本，见源码或设置页中 `@version` 的值。
-      placeholder: "1.9.3"
+      description: |
+        请填入插件版本：
+
+        - Firefox 扩展：扩展详情页显示的版本号，或 `manifest.json` 中的 `version`
+        - 用户脚本：脚本头部 `@version` 的值
+      placeholder: "1.9.4.9"
     validations:
       required: true
