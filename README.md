@@ -49,7 +49,7 @@
 
 ### 1. Firefox 桌面版 / Firefox for Android（推荐）
 
-AMO 安装地址：<https://addons.mozilla.org/zh-CN/firefox/addon/待填写/>
+AMO 安装地址：<https://addons.mozilla.org/zh-CN/firefox/addon/github-chinesization/>
 
 - 桌面版要求 Firefox **140 及以上**；
 - Android 版要求 Firefox **142 及以上**。
