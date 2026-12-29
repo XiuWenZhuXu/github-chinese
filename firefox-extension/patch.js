@@ -342,6 +342,7 @@
     // 第四批：Issue 页面、通知 Inbox、Copilot 二级菜单
     if (publicStatic) {
         Object.assign(publicStatic, {
+            "Close user navigation menu": "关闭用户导航菜单",
             "No results matched your search": "未找到匹配的搜索结果",
             "No results matched your search.": "未找到匹配的搜索结果。",
             "Try a different search query.": "请尝试其他搜索词。",
@@ -560,8 +561,26 @@
     if (issuesDict) {
         if (!Array.isArray(issuesDict.regexp)) issuesDict.regexp = [];
         issuesDict.regexp.unshift([/👋 Want to contribute to (.+)\?/, "👋 想为 $1 做贡献吗？"]);
+        // 新版议题页时间线提示：标题里的 ✨ 在页面上常被拆成单独的 <g-emoji> 元素，
+        // 文本节点里只剩前半句；这里补一条不含表情的译法，整句带表情的版本仍由编辑器块保留。
+        if (issuesDict.static) {
+            issuesDict.static["A more focused timeline"] = "更聚焦的时间线";
+            issuesDict.static["We've streamlined the timeline to focus on conversation and key updates. View and filter the full issue history in the Activity panel."] =
+                "我们精简了时间线，让它更专注于讨论和关键更新。您可以在“活动”面板中查看并筛选完整的 Issue 历史记录。";
+        }
     }
-
+    // Issue 头部 "Opened by" 翻译修正
+    // 注意：page-dashboard 的同类规则排在 public 之前，必须两处都 unshift
+    const openedByRule = [
+        /(.+)\#(\d+) · Opened by ([^ ]+) ·/,
+        "$1#$2 · 由 $3 提交",
+    ];
+    ["page-dashboard", "public"].forEach(pageKey => {
+        const pageDict = zh[pageKey];
+        if (!pageDict) return;
+        if (!Array.isArray(pageDict.regexp)) pageDict.regexp = [];
+        pageDict.regexp.unshift(openedByRule);
+    });
     // 动态金额：“used / $12.00 included”
     ["copilot", "page-dashboard", "settings/billing"].forEach(pageKey => {
         const pageDict = zh[pageKey];
@@ -582,6 +601,9 @@
         publicStatic["Type"] = "输入";
         publicStatic["@ to search organizations, repositories, and users"] =
             "@ 可搜索组织、仓库和用户";
+        // 右上角头像菜单展开后，关闭按钮的悬浮提示
+        publicStatic["Close user navigation"] = "关闭用户导航菜单";
+        publicStatic["Close user navigation menu"] = "关闭用户导航菜单";
     }
 
     // 议题 / 拉取请求页面：状态 Open 改成“未关闭”，与“已关闭”对应
@@ -597,4 +619,93 @@
             staticDict["Open"] = "未关闭";
         }
     });
+
+    // 2FA 强制启用横幅：原文拆成「GitHub users are」「now required」+ 一条正则
+    if (publicStatic) {
+        publicStatic["GitHub users are"] = "GitHub 用户";
+        publicStatic["now required"] = "现在必须";
+    }
+
+    const publicRegexp = zh.public?.regexp;
+    if (Array.isArray(publicRegexp)) {
+        publicRegexp.unshift([
+            /\s*to enable two-factor authentication as an additional security measure\. Your activity on GitHub includes you in this requirement\. You will need to enable two-factor authentication on your account before ?(.+?), or be restricted from account actions\./,
+            "启用双重身份验证（2FA）作为一项额外的安全措施。您在 GitHub 上的活动使您也被纳入此要求的适用范围。您需在 $1 前为账户启用双重身份验证，否则账户操作将受到限制。",
+        ]);
+    }
+
+    // 归档提示新版措辞兜底（整句在同一个文本节点时）：This repo was archived by the owner 2026年11月10日. It is now read-only.
+    if (Array.isArray(publicRegexp)) {
+        publicRegexp.unshift([
+            /^\s*This repo(?:sitory)? was archived by the owner(?: on)?\s+(.+?)\.\s*It is now read-only\.?\s*$/,
+            (match, p1) => {
+                const dateRules = zh.public?.["time-regexp"] || [];
+                const translatedDate = dateRules.reduce(
+                    (acc, [pattern, replacement]) => acc.replace(pattern, replacement),
+                    p1
+                );
+                return `此仓库已于${translatedDate}被所有者归档，目前处于只读状态。`;
+            },
+        ]);
+    }
+
+/* == translation-editor:begin == */
+    // 下面这块由翻译词条编辑器自动生成，建议不要手改；整块删掉也不影响其它代码。
+    const __editorTranslations = {
+        "notifications": {
+            "All caught up!": "处理完毕！",
+            "Save something important": "保存重要内容",
+            "Take a break, write some code, do what you do best.": "休息片刻，写写代码，做您最擅长的事吧~"
+        },
+        "public": {
+            ". It is now read-only.": "被所有者归档，目前处于只读状态。",
+            "Looks like something went wrong!": "看起来出了点问题！",
+            "New Issue Timeline": "新建议题的时间线",
+            "Organization Custom Instructions": "组织级自定义指令",
+            "This repo was archived by the owner": "此仓库已于",
+            "We track these errors automatically, but if the problem persists feel free to contact us. In the meantime, try refreshing.": "我们会自动跟踪这些记录。如果问题仍然存在，欢迎随时联系我们；在此之前，可以先刷新页面试试。"
+        },
+        "pulls": {
+            "Customize your view": "定制您的视图",
+            "Tailor your Inbox to fit your workflow, or pick a different view to open by default at github.com/pulls": "打造契合您工作流的收件箱，或指定其他视图为 github.com/pulls 的默认视图。"
+        },
+        "repos": {
+            "When viewing an organization's repositories, you can use the": "查看组织的仓库时，您可以使用",
+            "filter to filter by custom property.": "筛选器按自定义属性进行筛选。"
+        },
+        "repository": {
+            ". It is now read-only.": "被所有者归档，目前处于只读状态。",
+            "This repo was archived by the owner": "此仓库已于"
+        },
+        "repository/issues": {
+            "A more focused timeline ✨": "更聚焦的时间线 ✨",
+            "Open activity panel": "打开活动面板",
+            "We’ve streamlined the timeline to focus on conversation and key updates. View and filter the full issue history in the Activity panel.": "我们精简了时间线，让它更专注于讨论和关键更新。您可以在“活动”面板中查看并筛选完整的 Issue 历史记录。"
+        },
+        "repository/pull": {
+            "If you prefer, you can use the sort menu to change back to showing the oldest comments first.": "如果您更习惯原来的顺序，可以使用排序菜单改回最早评论在前。",
+            "Newest-first sort": "最新评论优先",
+            "Open sort menu": "打开排序菜单",
+            "The latest comments are now shown first, bringing the newest activity to the top.": "现在会最先显示最新评论，让最新动态显示在最上方。",
+            "Try the Overview page": "体验预览版页面"
+        },
+        "repository/settings/copilot/code_review": {
+            "Copilot references instruction files in this repository. Organization custom instructions apply regardless of this setting.": "Copilot 会参考此仓库中的指令文件。无论此设置如何，组织级自定义指令始终适用。"
+        },
+        "search": {
+            "Contributors are working behind the scenes to make open source better for everyone—give them the help and recognition they deserve.": "贡献者们在幕后默默耕耘，只为让开源惠及每一个人——请给予他们应得的支持与认可。",
+            "Give feedback": "提交反馈",
+            "How can we improve search?": "搜索还有待改进？",
+            "Sponsor open source projects you depend on": "赞助您所依赖的开源项目",
+            "key to activate the search input again and adjust your query.": "键激活搜索输入框并调整查询内容。"
+        },
+        "settings/profile": {
+            "Pronouns": "称谓偏好"
+        }
+    };
+    Object.keys(__editorTranslations).forEach(pageKey => {
+        const target = zh[pageKey]?.static;
+        if (target) Object.assign(target, __editorTranslations[pageKey]);
+    });
+    /* == translation-editor:end == */
 })();
