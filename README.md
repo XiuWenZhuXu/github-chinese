@@ -1,10 +1,10 @@
 <div align="center">
 
-# GitHub 中文化插件（Firefox 扩展 · 个人修订版）
+# GitHub 中文化插件
 
-为 GitHub 界面添加中文支持，词库本地打包，不联网、不申请权限。
+将陌生的页面焕然一新为熟悉的界面
 
-[安装](#安装) · [与上游的差异](#与上游的差异) · [已知限制](#已知限制) · [问题反馈](../../issues)
+[安装](#安装) · [与上游的差异](#与上游的差异) · [问题反馈](../../issues)
 
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Firefox](https://img.shields.io/badge/Firefox-140%2B-orange)
@@ -41,9 +41,8 @@
 
 - 中文化 GitHub 的菜单、按钮、标题、占位符与悬浮提示；
 - 支持议题、拉取请求、通知、搜索、Copilot、个人主页等主要页面；
-- 支持 Turbo 换页与 React 局部刷新后的增量翻译；
-- 可翻译 `aria-label` 与由多个元素拼接而成的句子片段；
-- 词条冲突时，以 `patch.js` 中的个人修正为准。
+- 适配 Turbo 换页与 React 局部刷新机制。页面局部更新、切换视图或动态加载新内容时，插件会自动识别新增文本并增量翻译，无需整页重载，避免已翻译内容重复处理或动态内容漏翻；
+- 无障碍文本与碎片化文本翻译：支持翻译 aria-label ，可处理由多个元素拼接而成的句子片段，减少因网页文本被拆分而导致的断句、漏翻或语序不自然问题。
 
 ## 安装
 
@@ -74,13 +73,7 @@ Via → 菜单 → 设置 → 脚本 → 从本地文件导入。
 
 ### 词条修正
 
-完整清单见 [Releases 说明](../../releases/latest)，主要修正：
-
-- **议题 / 拉取请求**：欢迎语「👋 想为 <repo> 做贡献吗？」；调整「请在提交议题之前阅读 贡献指南」语序；`Assignee` 统一为「负责人」；列表中的 `Open` 译为「未关闭」。
-- **通知 Inbox**：空状态改为「大功告成！当前筛选下没有积压的通知了。」
-- **搜索页**：补全侧边栏「高级 / 大小 / 已归档 / 资源类型 / AI 资源 / 技能 / MCP 服务器 / 插件 / 折叠侧边栏」。
-- **Copilot**：修正二级菜单与主页组件文案，包括 Mode、Plan、Autopilot、Tool permissions、Compute 配额等。
-- **其它**：`Unstar`、`Draft`、`MCP Registry`、`Secret protection` 等按钮与提示。
+详细清单见 [Releases 说明](../../releases/latest)，主要修正：补充缺失翻译、优化机翻文本
 
 ### 扩展封装
 
@@ -112,29 +105,6 @@ Via → 菜单 → 设置 → 脚本 → 从本地文件导入。
 ## 兼容范围
 
 `github.com`、`skills.github.com`、`gist.github.com`、`education.github.com`、`www.githubstatus.com`
-
-## 已知限制
-
-- 手机版 GitHub 使用响应式布局，部分仅作用于桌面 DOM 的词条不会出现，移动端覆盖率低于桌面端。
-- 词库为分叉维护，不会自动跟随上游更新；同步时以上游 `locals.js` + 本地 `patch.js` 覆盖为主。
-- 未签名的 zip 不能直接在正式版 Firefox 中安装。
-- 上游的部分功能（如项目描述机器翻译、脚本设置菜单）在扩展版中被移除，这是有意的精简。
-
-## 与上游同步
-
-```bash
-git remote add upstream https://github.com/maboloshi/github-chinese.git
-git fetch upstream gh-pages
-git merge upstream/gh-pages
-```
-
-冲突通常集中在 `locals.js`。建议上游词库直接采用上游版本，个人修正继续保留在 `firefox-extension/patch.js`，这样每次同步只需处理少量冲突。
-
-## 打包扩展
-
-1. 将 `firefox-extension/` 内的 `manifest.json`、`locals.js`、`patch.js`、`main.js` **放在 zip 根目录**（不要带外层文件夹）；
-2. 校验：`npx web-ext lint --source-dir firefox-extension`，应为 0 错误、0 警告；
-3. 生成的 zip 可直接用于 AMO 上传或 `about:debugging` 临时加载。
 
 ## 许可与致谢
 
