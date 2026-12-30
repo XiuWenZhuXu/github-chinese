@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "GitHub 中文化插件",
-  "version": "1.9.4.9",
+  "version": "1.9.5.0",
   "description": "为您的GitHub界面添加中文支持。词库已内置，无依赖任何外部资源。",
   "content_scripts": [
     {

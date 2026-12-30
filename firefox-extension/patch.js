@@ -657,6 +657,9 @@
             "Save something important": "保存重要内容",
             "Take a break, write some code, do what you do best.": "休息片刻，写写代码，做您最擅长的事吧~"
         },
+        "page-profile": {
+            "Seeing something unexpected? Take a look at the": "想进一步了解个人资料页？不妨看看"
+        },
         "public": {
             ". It is now read-only.": "被所有者归档，目前处于只读状态。",
             "Looks like something went wrong!": "看起来出了点问题！",
@@ -677,8 +680,12 @@
             ". It is now read-only.": "被所有者归档，目前处于只读状态。",
             "This repo was archived by the owner": "此仓库已于"
         },
+        "repository/commit": {
+            "Seeing something unexpected? Take a look at the": "想进一步了解个人资料页？不妨看看"
+        },
         "repository/issues": {
             "A more focused timeline ✨": "更聚焦的时间线 ✨",
+            "Notify someone on an issue with a mention, like: @{{}}": "在 Issue 中通过 @提及 通知某人，例如：@{{}}",
             "Open activity panel": "打开活动面板",
             "We’ve streamlined the timeline to focus on conversation and key updates. View and filter the full issue history in the Activity panel.": "我们精简了时间线，让它更专注于讨论和关键更新。您可以在“活动”面板中查看并筛选完整的 Issue 历史记录。"
         },
